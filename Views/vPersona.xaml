@@ -2,60 +2,130 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="jescobarS5.Views.vPersona"
-             Title="vPersona">
+             Title="Vista de Personas">
+
     <VerticalStackLayout
         Spacing="20"
         Padding="20">
+
+        <!-- Título -->
         <Label 
             Text="Vista De Personas"
-            FontSize="18"
-            VerticalOptions="Center" 
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="#512DA8"
             HorizontalOptions="Center" />
+
+        <!-- Campo de texto -->
         <Entry
             x:Name="txtPersona"
-            Placeholder="Ingresa una persona" />
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-            <Button x:Name="btnAgregar"
-                    Text="Agregar"
-                    Clicked="btnAgregar_Clicked"
-                    Grid.Column="0"
-                    Grid.Row="0"/>
-            <Label x:Name="lblMensaje"
-                   Grid.Row="1"
-                   Grid.Column="0"
-                />
-            <Button x:Name="btnListar"
-                    Text="Listar Personas"
-                    Clicked="btnListar_Clicked"
-                    Grid.Row="2"
-                    Grid.Column="0"
-                />
-            <CollectionView x:Name="listarPersonas"
-                            Grid.Row="3"
-                            Grid.Column="0">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
-                            <Label Text="{Binding Id}" Grid.Column="0"/>
-                            <Label Text="{Binding Name}" Grid.Column="1"/>
-                        </Grid>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
+            Placeholder="Ingresa una persona"
+            FontSize="18"
+            BackgroundColor="#f7f7f7"
+            TextColor="Black"
+            Margin="0,5"/>
 
-            </CollectionView>
-        </Grid>
+        <!-- Botón para agregar o actualizar -->
+        <Button 
+            x:Name="btnAgregar"
+            Text="Agregar Persona"
+            BackgroundColor="#512DA8"
+            TextColor="White"
+            CornerRadius="10"
+            Clicked="btnAgregar_Clicked" />
+
+        <!-- Mensaje -->
+        <Label 
+            x:Name="lblMensaje"
+            Text=""
+            FontAttributes="Italic"
+            TextColor="Gray"
+            HorizontalOptions="Center" />
+
+        <!-- Botón para listar -->
+        <Button 
+            x:Name="btnListar"
+            Text="Listar Personas"
+            BackgroundColor="#512DA8"
+            TextColor="White"
+            CornerRadius="10"
+            Clicked="btnListar_Clicked" />
+
+        <!-- Lista de personas -->
+        <CollectionView 
+            x:Name="listarPersonas"
+            Margin="0,10,0,0"
+            HeightRequest="400">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="#E0E0E0"
+                           CornerRadius="8"
+                           Padding="10"
+                           Margin="5"
+                           HasShadow="True">
+                        <Grid ColumnSpacing="10"
+                              HorizontalOptions="FillAndExpand">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <!-- ID -->
+                                <ColumnDefinition Width="*"/>
+                                <!-- Nombre -->
+                                <ColumnDefinition Width="90"/>
+                                <!-- Editar -->
+                                <ColumnDefinition Width="100"/>
+                                <!-- Eliminar -->
+                            </Grid.ColumnDefinitions>
+
+                            <!-- ID -->
+                            <Label Text="{Binding Id}" 
+                                   Grid.Column="0"
+                                   VerticalOptions="Center"
+                                   FontAttributes="Bold"
+                                   TextColor="#333" />
+
+                            <!-- Nombre -->
+                            <Label Text="{Binding Name}" 
+                                   Grid.Column="1"
+                                   VerticalOptions="Center"
+                                   TextColor="#555"
+                                   HorizontalOptions="StartAndExpand" />
+
+                            <!-- Botón Editar -->
+                            <Button 
+                                Text="Editar"
+                                Grid.Column="2"
+                                CommandParameter="{Binding .}"
+                                Clicked="btnEditar_Clicked"
+                                BackgroundColor="#FFA000"
+                                TextColor="White"
+                                CornerRadius="10"
+                                FontSize="14"
+                                Padding="5,2"
+                                WidthRequest="85"
+                                HorizontalOptions="End" />
+
+                            <!-- Botón Eliminar -->
+                            <Button 
+                                Text="Eliminar"
+                                Grid.Column="3"
+                                CommandParameter="{Binding Id}"
+                                Clicked="btnEliminar_Clicked"
+                                BackgroundColor="#E53935"
+                                TextColor="White"
+                                CornerRadius="10"
+                                FontSize="14"
+                                Padding="5,2"
+                                WidthRequest="90"
+                                HorizontalOptions="End" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
     </VerticalStackLayout>
 </ContentPage>
+
+
+

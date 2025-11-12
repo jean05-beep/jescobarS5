@@ -85,5 +85,21 @@ namespace jescobarS5.Clases
             }
         }
 
+        //DELETE
+         public void DeletePerson(int id)
+        {
+            try
+            {
+                init();
+                conn.Delete<Persona>(id);
+                mensaje = string.Format("Dato Eliminado");
+            }
+            catch (Exception)
+            {
+
+                mensaje = string.Format("Error al eliminar el dato");
+            }
+        }
+
     }
 }
